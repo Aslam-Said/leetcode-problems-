@@ -1,13 +1,13 @@
 //first problem
 class Solution {
     public int missingNumber(int[] nums) {
-                int n = nums.length;
+             int n = nums.length;
 
         int exp= n * (n + 1) / 2;
         int re = 0;
 
-        for (int num : nums) {
-            re += num;
+        for (int i=0;i<n;i++) {
+            re += nums[i];
         }
         return exp- re;
     }
@@ -23,3 +23,55 @@ class Solution {
         return false;
     }
 }
+//third problem
+class Solution {
+    public int singleNumber(int[] nums) {
+        int res = 0;
+        for (int i = 0; i < nums.length; i++) 
+            res ^= nums[i];
+        return res;
+    }
+}
+//fourth problem
+class Solution {
+    public String longestCommonPrefix(String[] strs) {
+        if (strs == null || strs.length == 0) {
+            return "";
+        }
+
+        String prefix = strs[0];
+
+        for (int i = 1; i < strs.length; i++) {
+            while (strs[i].indexOf(prefix) != 0) {
+                prefix = prefix.substring(0, prefix.length() - 1);
+
+                if (prefix.isEmpty()) {
+                    return "";
+                }
+            }
+        }
+
+        return prefix;
+    }
+}
+//fifth problem 
+import java.util.HashMap;
+
+class Solution {
+    public int[] twoSum(int[] nums, int target) {
+        HashMap<Integer, Integer> map = new HashMap<>();
+
+        for (int i = 0; i < nums.length; i++) {
+            int complement = target - nums[i];
+
+            if (map.containsKey(complement)) {
+                return new int[] { map.get(complement), i };
+            }
+
+            map.put(nums[i], i);
+        }
+
+        return new int[] {};
+    }
+}
+
